@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription étudiant{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-4 text-center"><i class="bi bi-person-plus"></i> Inscription étudiant</h1>
+
+                    {{ form_start(registrationForm) }}
+                        {{ form_row(registrationForm.prenom) }}
+                        {{ form_row(registrationForm.nom) }}
+                        {{ form_row(registrationForm.email) }}
+                        {{ form_row(registrationForm.plainPassword) }}
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="bi bi-check-lg"></i> Créer mon compte
+                        </button>
+                    {{ form_end(registrationForm) }}
+
+                    <hr>
+                    <p class="text-center mb-0">
+                        Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

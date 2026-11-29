@@ -48,9 +48,25 @@ class Livre
     #[ORM\ManyToMany(targetEntity: Auteur::class, inversedBy: 'livres')]
     private Collection $auteurs;
 
+    /**
+     * @var Collection<int, Emprunt>
+     */
+    #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'livre')]
+    private Collection $emprunts;
+
+    /**
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'livre')]
+    private Collection $reservations;
+
+    private int $nbEmpruntsEnCours = 0;
+
     public function __construct()
     {
         $this->auteurs = new ArrayCollection();
+        $this->emprunts = new ArrayCollection();
+        $this->reservations = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -176,5 +192,54 @@ class Livre
         $this->auteurs->removeElement($auteur);
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Emprunt>
+     */
+    public function getEmprunts(): Collection
+    {
+        return $this->emprunts;
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
+    }
+
+    public function getNbEmpruntsEnCours(): int
+    {
+        return $this->nbEmpruntsEnCours;
+    }
+
+    public function setNbEmpruntsEnCours(int $nbEmpruntsEnCours): static
+    {
+        $this->nbEmpruntsEnCours = $nbEmpruntsEnCours;
+
+        return $this;
+    }
+
+    public function getNbExemplairesDisponibles(): int
+    {
+        return max(0, (int) $this->nbExemplaires - $this->nbEmpruntsEnCours);
+    }
+
+    public function estDisponible(): bool
+    {
+        return $this->getNbExemplairesDisponibles() > 0;
+    }
+
+    public function aDesReservationsActives(): bool
+    {
+        foreach ($this->reservations as $reservation) {
+            if ($reservation->estActive()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

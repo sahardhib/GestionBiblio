@@ -32,6 +32,8 @@ security:
         - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/register$, roles: PUBLIC_ACCESS }
         - { path: ^/(auteur|editeur|categorie), roles: ROLE_AGENT }
+        - { path: ^/(emprunt|utilisateur), roles: ROLE_AGENT }
+        - { path: ^/reservation, roles: ROLE_USER }
         - { path: ^/livre, roles: ROLE_USER }
         - { path: ^/, roles: ROLE_USER }
 

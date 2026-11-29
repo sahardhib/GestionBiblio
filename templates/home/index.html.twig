@@ -7,9 +7,9 @@
         <h1 class="display-5 fw-bold">Gestion de bibliothèque</h1>
         <p class="lead mb-0">
             {% if is_granted('ROLE_AGENT') %}
-                Gérez vos livres, auteurs, éditeurs et catégories.
+                Gérez les livres, les emprunts, les retours et les utilisateurs de la bibliothèque.
             {% else %}
-                Consultez la liste des livres disponibles dans la bibliothèque.
+                Consultez le catalogue, réservez un livre et suivez vos emprunts.
             {% endif %}
         </p>
     </div>
@@ -49,6 +49,52 @@
                     <i class="bi bi-tags display-6 text-primary"></i>
                     <h5 class="card-title mt-2">Catégories</h5>
                     <a href="{{ path('app_categorie_index') }}" class="btn btn-primary">Voir</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-arrow-left-right display-6 text-warning"></i>
+                    <h5 class="card-title mt-2">Emprunts</h5>
+                    <a href="{{ path('app_emprunt_index') }}" class="btn btn-warning">Voir</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-hourglass-split display-6 text-warning"></i>
+                    <h5 class="card-title mt-2">Non retournés</h5>
+                    <a href="{{ path('app_emprunt_en_cours') }}" class="btn btn-warning">Voir</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-bookmark-check display-6 text-success"></i>
+                    <h5 class="card-title mt-2">Réservations</h5>
+                    <a href="{{ path('app_reservation_index') }}" class="btn btn-success">Voir</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-people display-6 text-primary"></i>
+                    <h5 class="card-title mt-2">Utilisateurs</h5>
+                    <a href="{{ path('app_user_index') }}" class="btn btn-primary">Voir</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-bookmark-check display-6 text-success"></i>
+                    <h5 class="card-title mt-2">Mes réservations</h5>
+                    <a href="{{ path('app_reservation_index') }}" class="btn btn-success">Voir</a>
                 </div>
             </div>
         </div>

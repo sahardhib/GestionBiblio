@@ -3,8 +3,14 @@
 namespace App\Controller;
 
 use App\Entity\Livre;
+use App\Entity\User;
 use App\Form\LivreType;
+use App\Repository\AuteurRepository;
+use App\Repository\CategorieRepository;
+use App\Repository\EditeurRepository;
+use App\Repository\EmpruntRepository;
 use App\Repository\LivreRepository;
+use App\Repository\ReservationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,10 +22,59 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class LivreController extends AbstractController
 {
     #[Route(name: 'app_livre_index', methods: ['GET'])]
-    public function index(LivreRepository $livreRepository): Response
-    {
+    public function index(
+        Request $request,
+        LivreRepository $livreRepository,
+        EmpruntRepository $empruntRepository,
+        ReservationRepository $reservationRepository,
+        CategorieRepository $categorieRepository,
+        AuteurRepository $auteurRepository,
+        EditeurRepository $editeurRepository,
+    ): Response {
+        $titre = trim((string) $request->query->get('titre', ''));
+        $categorieId = $request->query->getInt('categorie');
+        $auteurId = $request->query->getInt('auteur');
+        $editeurId = $request->query->getInt('editeur');
+
+        $categorie = $categorieId > 0 ? $categorieRepository->find($categorieId) : null;
+        $auteur = $auteurId > 0 ? $auteurRepository->find($auteurId) : null;
+        $editeur = $editeurId > 0 ? $editeurRepository->find($editeurId) : null;
+
+        $livres = $livreRepository->findAvecFiltres(
+            '' !== $titre ? $titre : null,
+            $categorie,
+            $auteur,
+            $editeur,
+        );
+
+        $compteurs = $empruntRepository->countEnCoursParLivre();
+        foreach ($livres as $livre) {
+            $livre->setNbEmpruntsEnCours($compteurs[$livre->getId()] ?? 0);
+        }
+
+        $reservationsActives = [];
+        $utilisateur = $this->getUser();
+        if ($utilisateur instanceof User && $utilisateur->estEtudiant()) {
+            foreach ($reservationRepository->findActivesPourEtudiant($utilisateur) as $reservation) {
+                $livreId = $reservation->getLivre()?->getId();
+                if (null !== $livreId) {
+                    $reservationsActives[$livreId] = true;
+                }
+            }
+        }
+
         return $this->render('livre/index.html.twig', [
-            'livres' => $livreRepository->findAll(),
+            'livres' => $livres,
+            'categories' => $categorieRepository->findBy([], ['designation' => 'ASC']),
+            'auteurs' => $auteurRepository->findBy([], ['nom' => 'ASC', 'prenom' => 'ASC']),
+            'editeurs' => $editeurRepository->findBy([], ['nom' => 'ASC']),
+            'reservationsActives' => $reservationsActives,
+            'filtres' => [
+                'titre' => $titre,
+                'categorie' => $categorieId,
+                'auteur' => $auteurId,
+                'editeur' => $editeurId,
+            ],
         ]);
     }
 
@@ -45,10 +100,23 @@ final class LivreController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_livre_show', methods: ['GET'])]
-    public function show(Livre $livre): Response
-    {
+    public function show(
+        Livre $livre,
+        EmpruntRepository $empruntRepository,
+        ReservationRepository $reservationRepository,
+    ): Response {
+        $compteurs = $empruntRepository->countEnCoursParLivre();
+        $livre->setNbEmpruntsEnCours($compteurs[$livre->getId()] ?? 0);
+
+        $reservationActive = false;
+        $utilisateur = $this->getUser();
+        if ($utilisateur instanceof User && $utilisateur->estEtudiant()) {
+            $reservationActive = null !== $reservationRepository->findActivePourLivreEtEtudiant($livre, $utilisateur);
+        }
+
         return $this->render('livre/show.html.twig', [
             'livre' => $livre,
+            'reservationActive' => $reservationActive,
         ]);
     }
 

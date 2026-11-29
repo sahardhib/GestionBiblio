@@ -34,6 +34,11 @@
                                 <li class="nav-item"><a class="nav-link" href="{{ path('app_auteur_index') }}"><i class="bi bi-person"></i> Auteurs</a></li>
                                 <li class="nav-item"><a class="nav-link" href="{{ path('app_editeur_index') }}"><i class="bi bi-building"></i> Éditeurs</a></li>
                                 <li class="nav-item"><a class="nav-link" href="{{ path('app_categorie_index') }}"><i class="bi bi-tags"></i> Catégories</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('app_emprunt_index') }}"><i class="bi bi-arrow-left-right"></i> Emprunts</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('app_reservation_index') }}"><i class="bi bi-bookmark-check"></i> Réservations</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{{ path('app_user_index') }}"><i class="bi bi-people"></i> Utilisateurs</a></li>
+                            {% else %}
+                                <li class="nav-item"><a class="nav-link" href="{{ path('app_reservation_index') }}"><i class="bi bi-bookmark-check"></i> Mes réservations</a></li>
                             {% endif %}
                             <li class="nav-item">
                                 <span class="navbar-text me-lg-3">

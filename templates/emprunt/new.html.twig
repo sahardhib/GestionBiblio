@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel emprunt{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0"><i class="bi bi-plus-circle"></i> Enregistrer un emprunt</h1>
+        <a href="{{ path('app_emprunt_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Retour aux emprunts
+        </a>
+    </div>
+
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i>
+        Seul un livre réservé peut être emprunté. La réservation doit être active (moins de 24 h).
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {{ form_start(form) }}
+                {{ form_row(form.reservation) }}
+                {{ form_row(form.dureeJours) }}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-lg"></i> Enregistrer l'emprunt
+                    </button>
+                    <a href="{{ path('app_reservation_index') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-bookmark-check"></i> Voir les réservations
+                    </a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

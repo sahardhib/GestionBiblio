@@ -3,28 +3,126 @@
 {% block title %}Inscription étudiant{% endblock %}
 
 {% block body %}
-    <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-6">
-            <div class="card shadow-sm">
-                <div class="card-body p-4">
-                    <h1 class="h4 mb-4 text-center"><i class="bi bi-person-plus"></i> Inscription étudiant</h1>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;600&display=swap');
 
-                    {{ form_start(registrationForm) }}
-                        {{ form_row(registrationForm.prenom) }}
-                        {{ form_row(registrationForm.nom) }}
-                        {{ form_row(registrationForm.email) }}
-                        {{ form_row(registrationForm.plainPassword) }}
-                        <button type="submit" class="btn btn-success w-100">
-                            <i class="bi bi-check-lg"></i> Créer mon compte
-                        </button>
-                    {{ form_end(registrationForm) }}
+    .auth {
+        --ink: #14213d;
+        --paper: #f5f7fa;
+        --teal: #0f6e6e;
+        --teal-dark: #0a5252;
+        --mark: #ffd166;
+        font-family: 'Manrope', system-ui, sans-serif;
+        max-width: 960px;
+        margin: 2rem auto;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 20px 50px -20px rgba(20, 33, 61, .35);
+        background: #fff;
+    }
 
-                    <hr>
-                    <p class="text-center mb-0">
-                        Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
+    /* Panneau gauche : cahier quadrillé */
+    .auth-aside {
+        background-color: var(--ink);
+        background-image:
+            linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: #fff;
+        padding: 3rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 520px;
+    }
+    .auth-aside h2 {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+        line-height: 1.15;
+        margin: 0 0 1rem;
+    }
+    .auth-aside h2 mark {
+        background: var(--mark);
+        color: var(--ink);
+        padding: 0 .3em;
+        border-radius: .2em;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+    .auth-aside p { color: rgba(255,255,255,.75); margin: 0; max-width: 32ch; }
+
+    /* Panneau droit : formulaire */
+    .auth-main { padding: 3rem 2.5rem; background: var(--paper); display: flex; flex-direction: column; justify-content: center; }
+    .auth-main h1 {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-size: 1.75rem;
+        color: var(--ink);
+        margin: 0 0 .25rem;
+    }
+    .auth-main .sub { color: #5b6577; margin-bottom: 1.75rem; }
+
+    .auth .form-label { font-weight: 600; color: var(--ink); font-size: .9rem; }
+    .auth .form-control {
+        border: 1.5px solid #d5dbe5;
+        border-radius: .6rem;
+        padding: .7rem .9rem;
+        background: #fff;
+    }
+    .auth .form-control:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 .2rem rgba(15, 110, 110, .18);
+    }
+    .auth .form-control.is-invalid { border-color: #c0392b; }
+    .auth .invalid-feedback, .auth .form-error-message { font-size: .85rem; }
+    .auth .form-text { color: #5b6577; }
+
+    .auth .btn-submit {
+        background: var(--teal);
+        border: 0;
+        color: #fff;
+        font-weight: 600;
+        padding: .8rem 1rem;
+        border-radius: .6rem;
+        margin-top: .5rem;
+        transition: background .15s;
+    }
+    .auth .btn-submit:hover { background: var(--teal-dark); color: #fff; }
+    .auth .btn-submit:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+    .auth .switch { margin: 1.5rem 0 0; color: #5b6577; text-align: center; }
+    .auth .switch a { color: var(--teal); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+    @media (max-width: 768px) {
+        .auth { grid-template-columns: 1fr; margin: 0; border-radius: 0; box-shadow: none; }
+        .auth-aside { min-height: 0; padding: 2rem 1.5rem; }
+        .auth-main { padding: 2rem 1.5rem; }
+    }
+</style>
+
+<div class="auth">
+    <aside class="auth-aside">
+        <h2>Votre espace étudiant, <mark>prêt en une minute.</mark></h2>
+        <p>Créez votre compte pour suivre vos cours et retrouver vos informations.</p>
+    </aside>
+
+    <section class="auth-main">
+        <h1>Inscription étudiant</h1>
+        <p class="sub">Renseignez vos informations pour créer votre compte.</p>
+
+        {{ form_start(registrationForm) }}
+            {{ form_row(registrationForm.prenom) }}
+            {{ form_row(registrationForm.nom) }}
+            {{ form_row(registrationForm.email) }}
+            {{ form_row(registrationForm.plainPassword) }}
+            <button type="submit" class="btn btn-submit w-100">Créer mon compte</button>
+        {{ form_end(registrationForm) }}
+
+        <p class="switch">
+            Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a>
+        </p>
+    </section>
+</div>
 {% endblock %}

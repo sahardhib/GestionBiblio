@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0"><i class="bi bi-people"></i> Utilisateurs</h1>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge text-bg-secondary">{{ users|length }} compte(s)</span>
+            <a href="{{ path('app_user_new') }}" class="btn btn-success">
+                <i class="bi bi-person-plus"></i> Nouvel utilisateur
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Nom complet</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Emprunts en cours</th>
+                        <th>Réservations actives</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.nomComplet }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            {% if user.estAgent %}
+                                <span class="badge text-bg-primary">Agent</span>
+                            {% else %}
+                                <span class="badge text-bg-success">Étudiant</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.nbEmpruntsEnCours }}</td>
+                        <td>{{ user.nbReservationsActives }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Aucun utilisateur</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

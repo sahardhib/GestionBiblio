@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservations{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">
+            <i class="bi bi-bookmark-check"></i>
+            {{ is_granted('ROLE_AGENT') ? 'Réservations' : 'Mes réservations' }}
+        </h1>
+        <a href="{{ path('app_livre_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-journal-bookmark"></i> Catalogue
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Livre</th>
+                        {% if is_granted('ROLE_AGENT') %}
+                            <th>Étudiant</th>
+                        {% endif %}
+                        <th>Réservé le</th>
+                        <th>Expire le</th>
+                        <th>Temps restant</th>
+                        <th>Statut</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for reservation in reservations %}
+                    {% set badge = reservation.statut == 'ACTIVE' ? 'success' : (reservation.statut == 'HONOREE' ? 'primary' : (reservation.statut == 'EXPIREE' ? 'danger' : 'secondary')) %}
+                    <tr>
+                        <td>
+                            {% if reservation.livre %}
+                                <a href="{{ path('app_livre_show', {'id': reservation.livre.id}) }}">
+                                    {{ reservation.livre.titre }}
+                                </a>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        {% if is_granted('ROLE_AGENT') %}
+                            <td>{{ reservation.etudiant ? reservation.etudiant.nomComplet : '—' }}</td>
+                        {% endif %}
+                        <td>{{ reservation.dateReservation ? reservation.dateReservation|date('d/m/Y H:i') : '—' }}</td>
+                        <td>{{ reservation.dateExpiration ? reservation.dateExpiration|date('d/m/Y H:i') : '—' }}</td>
+                        <td>{{ reservation.tempsRestant }}</td>
+                        <td><span class="badge text-bg-{{ badge }}">{{ reservation.statutLabel }}</span></td>
+                        <td class="text-end">
+                            {% if reservation.estActive %}
+                                {% if is_granted('ROLE_AGENT') %}
+                                    <a href="{{ path('app_emprunt_new') }}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-box-arrow-right"></i> Enregistrer l'emprunt
+                                    </a>
+                                {% endif %}
+                                <form method="post" action="{{ path('app_reservation_annuler', {'id': reservation.id}) }}" class="d-inline" onsubmit="return confirm('Annuler cette réservation ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ reservation.id) }}">
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-x-lg"></i> Annuler
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="{{ is_granted('ROLE_AGENT') ? 7 : 6 }}" class="text-center text-muted py-4">
+                            Aucune réservation
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

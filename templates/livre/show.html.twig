@@ -4,7 +4,7 @@
 
 {% block body %}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-journal-bookmark"></i> Livre</h1>
+        <h1 class="h3 mb-0"><i class="bi bi-journal-bookmark"></i> {{ livre.titre }}</h1>
         <div class="d-flex gap-2">
             {% if is_granted('ROLE_AGENT') %}
                 <a href="{{ path('app_livre_edit', {'id': livre.id}) }}" class="btn btn-primary">
@@ -17,38 +17,112 @@
         </div>
     </div>
 
-    <table class="table table-bordered align-middle w-auto">
-        <tbody>
-            <tr>
-                <th scope="row">Id</th>
-                <td>{{ livre.id }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Titre</th>
-                <td>{{ livre.titre }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Nb pages</th>
-                <td>{{ livre.nbPages }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Date d'édition</th>
-                <td>{{ livre.dateEdition ? livre.dateEdition|date('Y-m-d') : '' }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Nb exemplaires</th>
-                <td>{{ livre.nbExemplaires }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Prix</th>
-                <td>{{ livre.prix }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Isbn</th>
-                <td>{{ livre.isbn }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle mb-0">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="w-25">Id</th>
+                                <td>{{ livre.id }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Titre</th>
+                                <td>{{ livre.titre }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">ISBN</th>
+                                <td>{{ livre.isbn }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Catégorie</th>
+                                <td>{{ livre.categorie ? livre.categorie.designation : '—' }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Éditeur</th>
+                                <td>{{ livre.editeur ? livre.editeur.nom : '—' }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Auteurs</th>
+                                <td>
+                                    {% for auteur in livre.auteurs %}
+                                        {{ auteur.prenom }} {{ auteur.nom }}{% if not loop.last %}, {% endif %}
+                                    {% else %}
+                                        —
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Nb pages</th>
+                                <td>{{ livre.nbPages }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Date d'édition</th>
+                                <td>{{ livre.dateEdition ? livre.dateEdition|date('d/m/Y') : '—' }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Exemplaires</th>
+                                <td>
+                                    {{ livre.nbExemplairesDisponibles }} disponible(s) sur {{ livre.nbExemplaires }}
+                                    {% if livre.estDisponible %}
+                                        <span class="badge text-bg-success">Disponible</span>
+                                    {% else %}
+                                        <span class="badge text-bg-danger">Indisponible</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Prix</th>
+                                <td>{{ livre.prix }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5"><i class="bi bi-bookmark-check"></i> Réservation</h2>
+                    {% if is_granted('ROLE_ETUDIANT') %}
+                        {% if reservationActive %}
+                            <p class="text-success mb-2">
+                                <i class="bi bi-check-circle"></i> Vous avez une réservation active pour ce livre.
+                            </p>
+                            <a href="{{ path('app_reservation_index') }}" class="btn btn-outline-success w-100">
+                                Voir mes réservations
+                            </a>
+                        {% elseif livre.estDisponible %}
+                            <p class="text-muted">
+                                Réservez ce livre, puis présentez-vous à la bibliothèque dans les 24 h
+                                pour que l'agent enregistre l'emprunt.
+                            </p>
+                            <form method="post" action="{{ path('app_reservation_new', {'id': livre.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('reserver' ~ livre.id) }}">
+                                <button class="btn btn-success w-100">
+                                    <i class="bi bi-bookmark-plus"></i> Réserver ce livre
+                                </button>
+                            </form>
+                        {% else %}
+                            <p class="text-danger mb-0">
+                                <i class="bi bi-x-circle"></i> Aucun exemplaire de ce livre n'est disponible
+                                pour le moment.
+                            </p>
+                        {% endif %}
+                    {% elseif is_granted('ROLE_AGENT') %}
+                        <p class="text-muted mb-2">
+                            Seul un livre réservé par un étudiant peut être emprunté.
+                        </p>
+                        <a href="{{ path('app_emprunt_new') }}" class="btn btn-primary w-100">
+                            <i class="bi bi-box-arrow-right"></i> Enregistrer un emprunt
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
 
     {% if is_granted('ROLE_AGENT') %}
         <div class="mt-3">

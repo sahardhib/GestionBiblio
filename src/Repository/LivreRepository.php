@@ -62,6 +62,46 @@ class LivreRepository extends ServiceEntityRepository
     }
 
     /**
+     * Recherche libre dans le catalogue (titre, ISBN, auteur, catégorie, éditeur).
+     * Chaque mot saisi doit correspondre à au moins un de ces champs.
+     *
+     * @return list<Livre>
+     */
+    public function rechercher(string $terme, int $limite = 20): array
+    {
+        $mots = array_values(array_filter(
+            preg_split('/\s+/u', trim($terme)) ?: [],
+            static fn (string $mot): bool => '' !== $mot,
+        ));
+
+        if ([] === $mots) {
+            return [];
+        }
+
+        $queryBuilder = $this->createQueryBuilder('l')
+            ->addSelect('c', 'e', 'a')
+            ->leftJoin('l.categorie', 'c')
+            ->leftJoin('l.editeur', 'e')
+            ->leftJoin('l.auteurs', 'a')
+            ->distinct()
+            ->orderBy('l.titre', 'ASC')
+            ->setMaxResults($limite);
+
+        foreach ($mots as $index => $mot) {
+            $champ = sprintf(
+                '(l.titre LIKE :m%1$d OR l.isbn LIKE :m%1$d OR a.nom LIKE :m%1$d OR a.prenom LIKE :m%1$d OR c.designation LIKE :m%1$d OR e.nom LIKE :m%1$d)',
+                $index,
+            );
+
+            $queryBuilder
+                ->andWhere($champ)
+                ->setParameter('m'.$index, '%'.$mot.'%');
+        }
+
+        return $queryBuilder->getQuery()->getResult();
+    }
+
+    /**
      * Tous les livres avec le nombre d'emprunts en cours (disponibilité calculée).
      *
      * @return list<Livre>

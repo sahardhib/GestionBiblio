@@ -30,6 +30,7 @@
                     <ul class="navbar-nav ms-auto align-items-lg-center">
                         {% if app.user %}
                             <li class="nav-item"><a class="nav-link" href="{{ path('app_livre_index') }}"><i class="bi bi-journal-bookmark"></i> Livres</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('app_assistant_index') }}"><i class="bi bi-chat-dots"></i> Assistant</a></li>
                             {% if is_granted('ROLE_AGENT') %}
                                 <li class="nav-item"><a class="nav-link" href="{{ path('app_auteur_index') }}"><i class="bi bi-person"></i> Auteurs</a></li>
                                 <li class="nav-item"><a class="nav-link" href="{{ path('app_editeur_index') }}"><i class="bi bi-building"></i> Éditeurs</a></li>

@@ -24,6 +24,15 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-chat-dots display-6 text-info"></i>
+                    <h5 class="card-title mt-2">Assistant</h5>
+                    <a href="{{ path('app_assistant_index') }}" class="btn btn-info">Discuter</a>
+                </div>
+            </div>
+        </div>
         {% if is_granted('ROLE_AGENT') %}
         <div class="col-md-6 col-lg-3">
             <div class="card h-100 text-center shadow-sm">

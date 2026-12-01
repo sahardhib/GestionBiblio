@@ -3,110 +3,135 @@
 {% block title %}Accueil{% endblock %}
 
 {% block body %}
-    <div class="p-5 mb-4 bg-light rounded-3">
-        <h1 class="display-5 fw-bold">Gestion de bibliothèque</h1>
-        <p class="lead mb-0">
+    <section class="hero">
+        <div class="hero-badge"><i class="bi bi-stars"></i> Espace bibliothèque</div>
+        <h1>La bibliothèque, <mark>dans votre poche.</mark></h1>
+        <p class="lead">
             {% if is_granted('ROLE_AGENT') %}
-                Gérez les livres, les emprunts, les retours et les utilisateurs de la bibliothèque.
+                Gérez le catalogue, suivez les emprunts et accompagnez les étudiants, le tout depuis un seul espace.
             {% else %}
-                Consultez le catalogue, réservez un livre et suivez vos emprunts.
+                Parcourez le catalogue, réservez vos prochains livres et suivez vos emprunts en quelques clics.
             {% endif %}
         </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ path('app_livre_index') }}" class="btn btn-mark btn-lg">
+                <i class="bi bi-journal-bookmark"></i> Explorer le catalogue
+            </a>
+            <a href="{{ path('app_assistant_index') }}" class="btn btn-ghost btn-lg">
+                <i class="bi bi-chat-dots"></i> Demander à l'assistant
+            </a>
+        </div>
+        <div class="hero-orbit hero-orbit--1"></div>
+        <div class="hero-orbit hero-orbit--2"></div>
+    </section>
+
+    <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+            <span class="eyebrow">Accès rapide</span>
+            <h2 class="section-title">{{ is_granted('ROLE_AGENT') ? 'Pilotage de la bibliothèque' : 'Votre espace' }}</h2>
+        </div>
     </div>
 
-    <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-journal-bookmark display-6 text-primary"></i>
-                    <h5 class="card-title mt-2">Livres</h5>
-                    <a href="{{ path('app_livre_index') }}" class="btn btn-primary">Voir</a>
-                </div>
+    <div class="feature-grid">
+        <a class="feature" href="{{ path('app_livre_index') }}">
+            <span class="icon-tile"><i class="bi bi-journal-bookmark"></i></span>
+            <div>
+                <h3>Catalogue</h3>
+                <p>Recherchez un livre par titre, auteur, éditeur ou catégorie.</p>
             </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-chat-dots display-6 text-info"></i>
-                    <h5 class="card-title mt-2">Assistant</h5>
-                    <a href="{{ path('app_assistant_index') }}" class="btn btn-info">Discuter</a>
-                </div>
+            <span class="go">Ouvrir <i class="bi bi-arrow-right"></i></span>
+        </a>
+
+        <a class="feature" href="{{ path('app_assistant_index') }}">
+            <span class="icon-tile icon-tile--info"><i class="bi bi-chat-dots"></i></span>
+            <div>
+                <h3>Assistant</h3>
+                <p>Posez vos questions sur la disponibilité et les conditions d'emprunt.</p>
             </div>
-        </div>
+            <span class="go">Discuter <i class="bi bi-arrow-right"></i></span>
+        </a>
+
         {% if is_granted('ROLE_AGENT') %}
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-person display-6 text-primary"></i>
-                    <h5 class="card-title mt-2">Auteurs</h5>
-                    <a href="{{ path('app_auteur_index') }}" class="btn btn-primary">Voir</a>
+            <a class="feature" href="{{ path('app_emprunt_new') }}">
+                <span class="icon-tile icon-tile--success"><i class="bi bi-box-arrow-right"></i></span>
+                <div>
+                    <h3>Nouvel emprunt</h3>
+                    <p>Enregistrez un emprunt à partir d'une réservation active.</p>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-building display-6 text-primary"></i>
-                    <h5 class="card-title mt-2">Éditeurs</h5>
-                    <a href="{{ path('app_editeur_index') }}" class="btn btn-primary">Voir</a>
+                <span class="go">Enregistrer <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a class="feature" href="{{ path('app_emprunt_en_cours') }}">
+                <span class="icon-tile icon-tile--mark"><i class="bi bi-hourglass-split"></i></span>
+                <div>
+                    <h3>Non retournés</h3>
+                    <p>Repérez les emprunts en cours et les retards à relancer.</p>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-tags display-6 text-primary"></i>
-                    <h5 class="card-title mt-2">Catégories</h5>
-                    <a href="{{ path('app_categorie_index') }}" class="btn btn-primary">Voir</a>
+                <span class="go">Consulter <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a class="feature" href="{{ path('app_reservation_index') }}">
+                <span class="icon-tile icon-tile--success"><i class="bi bi-bookmark-check"></i></span>
+                <div>
+                    <h3>Réservations</h3>
+                    <p>Suivez et validez les réservations faites par les étudiants.</p>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-arrow-left-right display-6 text-warning"></i>
-                    <h5 class="card-title mt-2">Emprunts</h5>
-                    <a href="{{ path('app_emprunt_index') }}" class="btn btn-warning">Voir</a>
+                <span class="go">Gérer <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a class="feature" href="{{ path('app_auteur_index') }}">
+                <span class="icon-tile"><i class="bi bi-person"></i></span>
+                <div>
+                    <h3>Auteurs</h3>
+                    <p>Gérez les fiches des auteurs du catalogue.</p>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-hourglass-split display-6 text-warning"></i>
-                    <h5 class="card-title mt-2">Non retournés</h5>
-                    <a href="{{ path('app_emprunt_en_cours') }}" class="btn btn-warning">Voir</a>
+                <span class="go">Gérer <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a class="feature" href="{{ path('app_editeur_index') }}">
+                <span class="icon-tile"><i class="bi bi-building"></i></span>
+                <div>
+                    <h3>Éditeurs</h3>
+                    <p>Centralisez les coordonnées des maisons d'édition.</p>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-bookmark-check display-6 text-success"></i>
-                    <h5 class="card-title mt-2">Réservations</h5>
-                    <a href="{{ path('app_reservation_index') }}" class="btn btn-success">Voir</a>
+                <span class="go">Gérer <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a class="feature" href="{{ path('app_categorie_index') }}">
+                <span class="icon-tile"><i class="bi bi-tags"></i></span>
+                <div>
+                    <h3>Catégories</h3>
+                    <p>Organisez le catalogue par thématiques.</p>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-people display-6 text-primary"></i>
-                    <h5 class="card-title mt-2">Utilisateurs</h5>
-                    <a href="{{ path('app_user_index') }}" class="btn btn-primary">Voir</a>
+                <span class="go">Gérer <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a class="feature" href="{{ path('app_user_index') }}">
+                <span class="icon-tile icon-tile--info"><i class="bi bi-people"></i></span>
+                <div>
+                    <h3>Utilisateurs</h3>
+                    <p>Consultez les comptes et l'activité des étudiants.</p>
                 </div>
-            </div>
-        </div>
+                <span class="go">Consulter <i class="bi bi-arrow-right"></i></span>
+            </a>
         {% else %}
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 text-center shadow-sm">
-                <div class="card-body">
-                    <i class="bi bi-bookmark-check display-6 text-success"></i>
-                    <h5 class="card-title mt-2">Mes réservations</h5>
-                    <a href="{{ path('app_reservation_index') }}" class="btn btn-success">Voir</a>
+            <a class="feature" href="{{ path('app_reservation_index') }}">
+                <span class="icon-tile icon-tile--success"><i class="bi bi-bookmark-check"></i></span>
+                <div>
+                    <h3>Mes réservations</h3>
+                    <p>Suivez vos réservations actives et leur date d'expiration.</p>
                 </div>
-            </div>
-        </div>
+                <span class="go">Voir <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a class="feature" href="{{ path('app_emprunt_mes_emprunts') }}">
+                <span class="icon-tile icon-tile--mark"><i class="bi bi-journal-arrow-down"></i></span>
+                <div>
+                    <h3>Mes emprunts</h3>
+                    <p>Consultez vos emprunts et téléchargez les reçus PDF.</p>
+                </div>
+                <span class="go">Consulter <i class="bi bi-arrow-right"></i></span>
+            </a>
         {% endif %}
     </div>
 {% endblock %}

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Reçu d'emprunt #{{ emprunt.id }}</title>
+        <style>
+            @page {
+                margin: 34px 38px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'DejaVu Sans', sans-serif;
+                font-size: 11px;
+                color: #1c2c4d;
+                margin: 0;
+                line-height: 1.45;
+            }
+
+            .header {
+                background-color: #101d38;
+                color: #ffffff;
+                padding: 18px 22px;
+                border-radius: 8px;
+            }
+
+            .header table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .header td {
+                vertical-align: middle;
+            }
+
+            .brand {
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            .brand-dot {
+                color: #ffd166;
+            }
+
+            .brand-sub {
+                font-size: 9px;
+                color: #c9d3e6;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            .doc-type {
+                text-align: right;
+                font-size: 10px;
+                color: #c9d3e6;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .doc-ref {
+                font-size: 17px;
+                font-weight: bold;
+                color: #ffffff;
+                letter-spacing: 0;
+            }
+
+            .title {
+                font-size: 18px;
+                font-weight: bold;
+                margin: 22px 0 3px;
+                color: #101d38;
+            }
+
+            .muted {
+                color: #65718a;
+            }
+
+            .status {
+                display: inline-block;
+                padding: 3px 10px;
+                border-radius: 10px;
+                font-size: 9px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+            }
+
+            .status-encours {
+                background-color: #fff1cc;
+                color: #7a5600;
+            }
+
+            .status-retourne {
+                background-color: #dff3e7;
+                color: #0f7b4d;
+            }
+
+            .section {
+                margin-top: 18px;
+            }
+
+            .section-title {
+                font-size: 10px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1.2px;
+                color: #0f6e6e;
+                border-bottom: 1px solid #e2e7f0;
+                padding-bottom: 5px;
+                margin: 0 0 7px;
+            }
+
+            table.data {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            table.data td {
+                padding: 5px 7px;
+                border-bottom: 1px solid #eef1f7;
+                vertical-align: top;
+            }
+
+            table.data td.label {
+                width: 34%;
+                color: #65718a;
+            }
+
+            table.data td.value {
+                font-weight: bold;
+            }
+
+            .columns {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 18px;
+            }
+
+            .columns > tbody > tr > td {
+                width: 50%;
+                vertical-align: top;
+            }
+
+            .columns > tbody > tr > td:first-child {
+                padding-right: 10px;
+            }
+
+            .columns > tbody > tr > td:last-child {
+                padding-left: 10px;
+            }
+
+            .notice {
+                margin-top: 20px;
+                background-color: #f8fafd;
+                border-left: 4px solid #0f6e6e;
+                padding: 10px 14px;
+                font-size: 10px;
+                color: #3d4a63;
+            }
+
+            .notice strong {
+                color: #101d38;
+            }
+
+            .deadline {
+                color: #0f6e6e;
+                font-weight: bold;
+            }
+
+            .signatures {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 28px;
+            }
+
+            .signatures > tbody > tr > td {
+                width: 50%;
+                vertical-align: top;
+            }
+
+            .signatures > tbody > tr > td:first-child {
+                padding-right: 16px;
+            }
+
+            .signatures > tbody > tr > td:last-child {
+                padding-left: 16px;
+            }
+
+            .signature-label {
+                font-size: 9px;
+                color: #65718a;
+                text-transform: uppercase;
+                letter-spacing: .5px;
+                font-weight: bold;
+            }
+
+            .signature-line {
+                border-top: 1px solid #9aa5ba;
+                margin-top: 48px;
+                padding-top: 5px;
+                color: #65718a;
+                font-size: 9px;
+            }
+
+            .footer {
+                margin-top: 28px;
+                border-top: 1px solid #e2e7f0;
+                padding-top: 8px;
+                font-size: 8px;
+                color: #8a94a6;
+            }
+
+            .footer table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .footer td:last-child {
+                text-align: right;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <table>
+                <tr>
+                    <td>
+                        <div class="brand">Biblio<span class="brand-dot">.</span></div>
+                        <div class="brand-sub">Gestion de bibliothèque</div>
+                    </td>
+                    <td class="doc-type">
+                        Reçu d'emprunt<br>
+                        <span class="doc-ref">EMP-{{ '%05d'|format(emprunt.id) }}</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="title">{{ emprunt.livre ? emprunt.livre.titre : 'Livre' }}</div>
+        <p class="muted" style="margin: 0 0 10px;">
+            Document généré le {{ genereLe|date('d/m/Y à H:i') }}
+            &nbsp;•&nbsp;
+            <span class="status {{ emprunt.statut == 'EN_COURS' ? 'status-encours' : 'status-retourne' }}">
+                {{ emprunt.statutLabel }}
+            </span>
+        </p>
+
+        <div class="columns">
+            <table>
+                <tr>
+                    <td>
+                        <div class="section" style="margin-top: 0;">
+                            <div class="section-title">Emprunteur</div>
+                            <table class="data">
+                                <tr>
+                                    <td class="label">Nom complet</td>
+                                    <td class="value">{{ emprunt.emprunteur ? emprunt.emprunteur.nomComplet : '—' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Email</td>
+                                    <td class="value">{{ emprunt.emprunteur ? emprunt.emprunteur.email : '—' }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="section" style="margin-top: 0;">
+                            <div class="section-title">Emprunt</div>
+                            <table class="data">
+                                <tr>
+                                    <td class="label">Date d'emprunt</td>
+                                    <td class="value">{{ emprunt.dateEmprunt ? emprunt.dateEmprunt|date('d/m/Y H:i') : '—' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Retour prévu</td>
+                                    <td class="value">{{ emprunt.dateRetourPrevue ? emprunt.dateRetourPrevue|date('d/m/Y') : '—' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Durée</td>
+                                    <td class="value">{{ dureeJours is not null ? dureeJours ~ ' jour(s)' : '—' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Enregistré par</td>
+                                    <td class="value">{{ emprunt.agent ? emprunt.agent.nomComplet : '—' }}</td>
+                                </tr>
+                                {% if emprunt.dateRetour %}
+                                    <tr>
+                                        <td class="label">Retour effectif</td>
+                                        <td class="value">{{ emprunt.dateRetour|date('d/m/Y H:i') }}</td>
+                                    </tr>
+                                {% endif %}
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Livre emprunté</div>
+            <table class="data">
+                <tr>
+                    <td class="label">Titre</td>
+                    <td class="value">{{ emprunt.livre ? emprunt.livre.titre : '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">ISBN</td>
+                    <td class="value">{{ emprunt.livre ? emprunt.livre.isbn : '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Auteur(s)</td>
+                    <td class="value">
+                        {% for auteur in emprunt.livre ? emprunt.livre.auteurs : [] %}
+                            {{ auteur.prenom }} {{ auteur.nom }}{% if not loop.last %}, {% endif %}
+                        {% else %}
+                            —
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Catégorie</td>
+                    <td class="value">{{ emprunt.livre and emprunt.livre.categorie ? emprunt.livre.categorie.designation : '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Éditeur</td>
+                    <td class="value">{{ emprunt.livre and emprunt.livre.editeur ? emprunt.livre.editeur.nom : '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Date d'édition</td>
+                    <td class="value">{{ emprunt.livre and emprunt.livre.dateEdition ? emprunt.livre.dateEdition|date('d/m/Y') : '—' }}</td>
+                </tr>
+                <tr>
+                    <td class="label">Nombre de pages</td>
+                    <td class="value">{{ emprunt.livre ? emprunt.livre.nbPages : '—' }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="notice">
+            <strong>Conditions de retour :</strong>
+            ce document atteste de l'emprunt du livre mentionné ci-dessus.
+            L'emprunteur s'engage à le restituer à la bibliothèque
+            {% if emprunt.dateRetourPrevue %}
+                au plus tard le <span class="deadline">{{ emprunt.dateRetourPrevue|date('d/m/Y') }}</span>
+            {% endif %}
+            et à signaler toute perte ou détérioration.
+            Ce reçu doit être conservé jusqu'au retour effectif du livre.
+        </div>
+
+        <table class="signatures">
+            <tr>
+                <td>
+                    <div class="signature-label">Signature de l'agent</div>
+                    <div class="signature-line">{{ emprunt.agent ? emprunt.agent.nomComplet : 'Nom et signature' }}</div>
+                </td>
+                <td>
+                    <div class="signature-label">Signature de l'emprunteur</div>
+                    <div class="signature-line">{{ emprunt.emprunteur ? emprunt.emprunteur.nomComplet : 'Nom et signature' }}</div>
+                </td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            <table>
+                <tr>
+                    <td>Biblio. — Gestion de bibliothèque</td>
+                    <td>Réf. EMP-{{ '%05d'|format(emprunt.id) }} · Généré le {{ genereLe|date('d/m/Y à H:i') }}</td>
+                </tr>
+            </table>
+        </div>
+    </body>
+</html>

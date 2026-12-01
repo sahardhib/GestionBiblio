@@ -1,17 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Editeur{% endblock %}
+{% block title %}Nouvel éditeur{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-building"></i> Nouvel éditeur</h1>
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Catalogue · Éditeur</span>
+            <h1><span class="icon-tile"><i class="bi bi-building-add"></i></span> Nouvel éditeur</h1>
+            <p class="sub">Renseignez les coordonnées de la maison d'édition.</p>
+        </div>
         <a href="{{ path('app_editeur_index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> Retour à la liste
         </a>
-    </div>
+    </header>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <div class="surface form-narrow">
+        <div class="surface-body">
             {{ include('editeur/_form.html.twig') }}
         </div>
     </div>

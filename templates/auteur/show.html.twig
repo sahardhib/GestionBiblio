@@ -3,9 +3,16 @@
 {% block title %}Auteur{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-person"></i> Auteur</h1>
-        <div class="d-flex gap-2">
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Catalogue · Auteur</span>
+            <h1>
+                <span class="icon-tile"><i class="bi bi-person"></i></span>
+                {{ auteur.prenom }} {{ auteur.nom }}
+            </h1>
+            <p class="sub">Fiche auteur #{{ auteur.id }}</p>
+        </div>
+        <div class="page-actions">
             <a href="{{ path('app_auteur_edit', {'id': auteur.id}) }}" class="btn btn-primary">
                 <i class="bi bi-pencil"></i> Modifier
             </a>
@@ -13,30 +20,38 @@
                 <i class="bi bi-arrow-left"></i> Retour à la liste
             </a>
         </div>
-    </div>
+    </header>
 
-    <table class="table table-bordered align-middle w-auto">
-        <tbody>
-            <tr>
-                <th scope="row">Id</th>
-                <td>{{ auteur.id }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Prénom</th>
-                <td>{{ auteur.prenom }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Nom</th>
-                <td>{{ auteur.nom }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Biographie</th>
-                <td>{{ auteur.biographie }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="mt-3">
-        {{ include('auteur/_delete_form.html.twig') }}
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="surface">
+                <div class="surface-head"><i class="bi bi-info-circle text-success"></i> Informations</div>
+                <div class="surface-body">
+                    <dl class="detail-list">
+                        <div>
+                            <dt>Prénom</dt>
+                            <dd>{{ auteur.prenom }}</dd>
+                        </div>
+                        <div>
+                            <dt>Nom</dt>
+                            <dd>{{ auteur.nom }}</dd>
+                        </div>
+                        <div class="grid-column-full">
+                            <dt>Biographie</dt>
+                            <dd class="fw-normal text-muted">{{ auteur.biographie ?: 'Aucune biographie renseignée.' }}</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="surface">
+                <div class="surface-head"><i class="bi bi-exclamation-triangle text-danger"></i> Zone sensible</div>
+                <div class="surface-body">
+                    <p class="text-muted small">La suppression d'un auteur est définitive.</p>
+                    {{ include('auteur/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
     </div>
 {% endblock %}

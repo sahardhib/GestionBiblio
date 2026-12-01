@@ -1,17 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Livre{% endblock %}
+{% block title %}Nouveau livre{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-journal-bookmark"></i> Nouveau livre</h1>
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Catalogue · Livre</span>
+            <h1><span class="icon-tile"><i class="bi bi-journal-plus"></i></span> Nouveau livre</h1>
+            <p class="sub">Ajoutez un ouvrage au catalogue de la bibliothèque.</p>
+        </div>
         <a href="{{ path('app_livre_index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> Retour à la liste
         </a>
-    </div>
+    </header>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <div class="surface">
+        <div class="surface-body">
             {{ include('livre/_form.html.twig') }}
         </div>
     </div>

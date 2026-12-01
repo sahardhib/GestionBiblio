@@ -3,17 +3,23 @@
 {% block title %}Éditeurs{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-building"></i> Éditeurs</h1>
-        <a href="{{ path('app_editeur_new') }}" class="btn btn-success">
-            <i class="bi bi-plus-lg"></i> Nouveau
-        </a>
-    </div>
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Catalogue</span>
+            <h1><span class="icon-tile"><i class="bi bi-building"></i></span> Éditeurs</h1>
+            <p class="sub">{{ editeurs|length }} éditeur{{ editeurs|length > 1 ? 's' }} référencé{{ editeurs|length > 1 ? 's' }}</p>
+        </div>
+        <div class="page-actions">
+            <a href="{{ path('app_editeur_new') }}" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Nouvel éditeur
+            </a>
+        </div>
+    </header>
 
-    <div class="card shadow-sm">
+    <div class="table-card">
         <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle mb-0">
-                <thead class="table-dark">
+            <table class="table align-middle mb-0">
+                <thead>
                     <tr>
                         <th>Id</th>
                         <th>Nom</th>
@@ -26,23 +32,30 @@
                 <tbody>
                 {% for editeur in editeurs %}
                     <tr>
-                        <td>{{ editeur.id }}</td>
-                        <td>{{ editeur.nom }}</td>
+                        <td class="cell-id">#{{ editeur.id }}</td>
+                        <td class="fw-semibold">{{ editeur.nom }}</td>
                         <td>{{ editeur.pays }}</td>
-                        <td>{{ editeur.adresse }}</td>
-                        <td>{{ editeur.telephone }}</td>
+                        <td class="text-muted">{{ editeur.adresse ?: '—' }}</td>
+                        <td>{{ editeur.telephone ?: '—' }}</td>
                         <td class="text-end">
-                            <a href="{{ path('app_editeur_show', {'id': editeur.id}) }}" class="btn btn-sm btn-outline-info">
-                                <i class="bi bi-eye"></i> Voir
-                            </a>
-                            <a href="{{ path('app_editeur_edit', {'id': editeur.id}) }}" class="btn btn-sm btn-outline-primary">
-                                <i class="bi bi-pencil"></i> Modifier
-                            </a>
+                            <div class="d-inline-flex gap-1">
+                                <a href="{{ path('app_editeur_show', {'id': editeur.id}) }}" class="btn btn-sm btn-soft" title="Voir">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ path('app_editeur_edit', {'id': editeur.id}) }}" class="btn btn-sm btn-soft-primary" title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
                         </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="6" class="text-center text-muted py-4">Aucun éditeur trouvé</td>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="bi bi-building"></i>
+                                Aucun éditeur trouvé
+                            </div>
+                        </td>
                     </tr>
                 {% endfor %}
                 </tbody>

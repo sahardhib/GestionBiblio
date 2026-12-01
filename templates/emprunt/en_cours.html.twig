@@ -3,22 +3,26 @@
 {% block title %}Livres non retournés{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-hourglass-split"></i> Livres non retournés</h1>
-        <div class="d-flex gap-2">
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Circulation</span>
+            <h1><span class="icon-tile icon-tile--mark"><i class="bi bi-hourglass-split"></i></span> Livres non retournés</h1>
+            <p class="sub">{{ emprunts|length }} emprunt{{ emprunts|length > 1 ? 's' }} en cours</p>
+        </div>
+        <div class="page-actions">
             <a href="{{ path('app_emprunt_index') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left"></i> Tous les emprunts
             </a>
-            <a href="{{ path('app_emprunt_new') }}" class="btn btn-success">
+            <a href="{{ path('app_emprunt_new') }}" class="btn btn-primary">
                 <i class="bi bi-plus-lg"></i> Nouvel emprunt
             </a>
         </div>
-    </div>
+    </header>
 
-    <div class="card shadow-sm">
+    <div class="table-card">
         <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle mb-0">
-                <thead class="table-dark">
+            <table class="table align-middle mb-0">
+                <thead>
                     <tr>
                         <th>Livre</th>
                         <th>Emprunteur</th>
@@ -31,9 +35,9 @@
                 <tbody>
                 {% for emprunt in emprunts %}
                     <tr>
-                        <td>{{ emprunt.livre ? emprunt.livre.titre : '—' }}</td>
+                        <td class="fw-semibold">{{ emprunt.livre ? emprunt.livre.titre : '—' }}</td>
                         <td>{{ emprunt.emprunteur ? emprunt.emprunteur.nomComplet : '—' }}</td>
-                        <td>{{ emprunt.dateEmprunt ? emprunt.dateEmprunt|date('d/m/Y H:i') : '—' }}</td>
+                        <td class="text-muted">{{ emprunt.dateEmprunt ? emprunt.dateEmprunt|date('d/m/Y H:i') : '—' }}</td>
                         <td>{{ emprunt.dateRetourPrevue ? emprunt.dateRetourPrevue|date('d/m/Y') : '—' }}</td>
                         <td>
                             {% if emprunt.estEnRetard() %}
@@ -43,17 +47,27 @@
                             {% endif %}
                         </td>
                         <td class="text-end">
-                            <form method="post" action="{{ path('app_emprunt_retour', {'id': emprunt.id}) }}" class="d-inline" onsubmit="return confirm('Enregistrer le retour de ce livre ?');">
-                                <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ emprunt.id) }}">
-                                <button class="btn btn-sm btn-success">
-                                    <i class="bi bi-check-lg"></i> Enregistrer le retour
-                                </button>
-                            </form>
+                            <div class="d-inline-flex gap-1">
+                                <a href="{{ path('app_emprunt_pdf', {'id': emprunt.id}) }}" class="btn btn-sm btn-soft" title="Télécharger le reçu PDF" aria-label="Télécharger le reçu PDF">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </a>
+                                <form method="post" action="{{ path('app_emprunt_retour', {'id': emprunt.id}) }}" class="d-inline" onsubmit="return confirm('Enregistrer le retour de ce livre ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ emprunt.id) }}">
+                                    <button class="btn btn-sm btn-soft-primary">
+                                        <i class="bi bi-check-lg"></i> Enregistrer le retour
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="6" class="text-center text-muted py-4">Tous les livres ont été retournés</td>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="bi bi-check2-circle"></i>
+                                Tous les livres ont été retournés
+                            </div>
+                        </td>
                     </tr>
                 {% endfor %}
                 </tbody>

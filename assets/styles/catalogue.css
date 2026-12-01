@@ -1,0 +1,158 @@
+/* Catalogue : grille des livres */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.book {
+    background: #fff;
+    border: 1.5px solid #e1e6ee;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+
+.book:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal);
+    box-shadow: 0 14px 30px -18px rgba(16, 29, 56, .45);
+}
+
+.book-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+}
+
+.book-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 0;
+}
+
+.book-id {
+    color: #8a94a6;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.book-isbn {
+    color: #5b6577;
+    font-size: .82rem;
+    margin: .35rem 0 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.book-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem 1rem;
+    margin: 0 0 1.1rem;
+    padding: .9rem 0;
+    border-top: 1px dashed #d5dbe5;
+    border-bottom: 1px dashed #d5dbe5;
+}
+
+.book-meta dt {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #8a94a6;
+    font-weight: 600;
+}
+
+.book-meta dd {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.book-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+
+.book-price {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--teal);
+}
+
+.book-actions {
+    display: flex;
+    gap: .4rem;
+}
+
+.books .btn-voir {
+    background: var(--teal);
+    color: #fff;
+    border: 0;
+    border-radius: .5rem;
+    font-weight: 600;
+    font-size: .85rem;
+}
+
+.books .btn-voir:hover {
+    background: var(--teal-dark);
+    color: #fff;
+}
+
+.books .btn-edit {
+    background: #fff;
+    color: var(--ink);
+    border: 1.5px solid #d5dbe5;
+    border-radius: .5rem;
+    font-weight: 600;
+    font-size: .85rem;
+}
+
+.books .btn-edit:hover {
+    border-color: var(--ink);
+    background: #fff;
+    color: var(--ink);
+}
+
+.stock {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: .2rem .55rem;
+    border-radius: 99px;
+}
+
+.stock-ok {
+    background: #d9f2ee;
+    color: #0a5252;
+}
+
+.stock-out {
+    background: #fde3df;
+    color: #a3281c;
+}
+
+.books-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #5b6577;
+    background: var(--paper);
+    border: 2px dashed #d5dbe5;
+    border-radius: 1rem;
+}
+
+.books-empty i {
+    font-size: 2rem;
+    color: #8a94a6;
+}

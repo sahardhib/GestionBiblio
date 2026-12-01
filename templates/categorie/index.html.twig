@@ -3,17 +3,23 @@
 {% block title %}Catégories{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-tags"></i> Catégories</h1>
-        <a href="{{ path('app_categorie_new') }}" class="btn btn-success">
-            <i class="bi bi-plus-lg"></i> Nouveau
-        </a>
-    </div>
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Catalogue</span>
+            <h1><span class="icon-tile"><i class="bi bi-tags"></i></span> Catégories</h1>
+            <p class="sub">{{ categories|length }} catégorie{{ categories|length > 1 ? 's' }} au catalogue</p>
+        </div>
+        <div class="page-actions">
+            <a href="{{ path('app_categorie_new') }}" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Nouvelle catégorie
+            </a>
+        </div>
+    </header>
 
-    <div class="card shadow-sm">
+    <div class="table-card">
         <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle mb-0">
-                <thead class="table-dark">
+            <table class="table align-middle mb-0">
+                <thead>
                     <tr>
                         <th>Id</th>
                         <th>Désignation</th>
@@ -24,21 +30,28 @@
                 <tbody>
                 {% for categorie in categories %}
                     <tr>
-                        <td>{{ categorie.id }}</td>
-                        <td>{{ categorie.designation }}</td>
-                        <td>{{ categorie.description }}</td>
+                        <td class="cell-id">#{{ categorie.id }}</td>
+                        <td class="fw-semibold">{{ categorie.designation }}</td>
+                        <td class="text-muted">{{ categorie.description ?: '—' }}</td>
                         <td class="text-end">
-                            <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}" class="btn btn-sm btn-outline-info">
-                                <i class="bi bi-eye"></i> Voir
-                            </a>
-                            <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}" class="btn btn-sm btn-outline-primary">
-                                <i class="bi bi-pencil"></i> Modifier
-                            </a>
+                            <div class="d-inline-flex gap-1">
+                                <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}" class="btn btn-sm btn-soft" title="Voir">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}" class="btn btn-sm btn-soft-primary" title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
                         </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="4" class="text-center text-muted py-4">Aucune catégorie trouvée</td>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <i class="bi bi-tags"></i>
+                                Aucune catégorie trouvée
+                            </div>
+                        </td>
                     </tr>
                 {% endfor %}
                 </tbody>

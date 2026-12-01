@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes emprunts{% endblock %}
+
+{% block body %}
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Mon espace</span>
+            <h1><span class="icon-tile icon-tile--mark"><i class="bi bi-journal-arrow-down"></i></span> Mes emprunts</h1>
+            <p class="sub">{{ emprunts|length }} emprunt{{ emprunts|length > 1 ? 's' }} dans votre historique</p>
+        </div>
+        <div class="page-actions">
+            <a href="{{ path('app_livre_index') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-journal-bookmark"></i> Catalogue
+            </a>
+        </div>
+    </header>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Livre</th>
+                        <th>Emprunté le</th>
+                        <th>Retour prévu</th>
+                        <th>Statut</th>
+                        <th class="text-end">Reçu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for emprunt in emprunts %}
+                    <tr>
+                        <td>
+                            {% if emprunt.livre %}
+                                <a href="{{ path('app_livre_show', {'id': emprunt.livre.id}) }}" class="fw-semibold">
+                                    {{ emprunt.livre.titre }}
+                                </a>
+                                <div class="small text-muted">ISBN {{ emprunt.livre.isbn }}</div>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td class="text-muted">{{ emprunt.dateEmprunt ? emprunt.dateEmprunt|date('d/m/Y H:i') : '—' }}</td>
+                        <td>
+                            {{ emprunt.dateRetourPrevue ? emprunt.dateRetourPrevue|date('d/m/Y') : '—' }}
+                            {% if emprunt.estEnRetard() %}
+                                <span class="badge text-bg-danger">{{ emprunt.nombreJoursRetard }} jour(s) de retard</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge text-bg-{{ emprunt.statut == 'EN_COURS' ? 'warning' : 'success' }}">
+                                {{ emprunt.statutLabel }}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a href="{{ path('app_emprunt_pdf', {'id': emprunt.id}) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-file-earmark-pdf"></i> Télécharger le PDF
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <i class="bi bi-journal-x"></i>
+                                <p class="mb-2">Vous n'avez encore aucun emprunt.</p>
+                                <a href="{{ path('app_livre_index') }}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-journal-bookmark"></i> Explorer le catalogue
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="text-muted small mt-3 mb-0">
+        <i class="bi bi-info-circle"></i>
+        Chaque emprunt confirmé par un agent donne droit à un reçu PDF récapitulant le livre, les dates et les conditions de retour.
+    </p>
+{% endblock %}

@@ -3,15 +3,19 @@
 {% block title %}Nouvel utilisateur{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0"><i class="bi bi-person-plus"></i> Nouvel utilisateur</h1>
+    <header class="page-head">
+        <div>
+            <span class="eyebrow">Administration · Utilisateur</span>
+            <h1><span class="icon-tile icon-tile--info"><i class="bi bi-person-plus"></i></span> Nouvel utilisateur</h1>
+            <p class="sub">Créez un compte agent ou étudiant.</p>
+        </div>
         <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> Retour à la liste
         </a>
-    </div>
+    </header>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <div class="surface form-narrow">
+        <div class="surface-body">
             {{ form_start(form) }}
                 <div class="row g-3">
                     <div class="col-md-6">{{ form_row(form.prenom) }}</div>
@@ -20,8 +24,8 @@
                     <div class="col-md-6">{{ form_row(form.role) }}</div>
                     <div class="col-md-6">{{ form_row(form.plainPassword) }}</div>
                 </div>
-                <div class="d-flex gap-2 mt-3">
-                    <button type="submit" class="btn btn-success">
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">
                         <i class="bi bi-check-lg"></i> Créer le compte
                     </button>
                     <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">Annuler</a>

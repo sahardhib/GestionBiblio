@@ -3,183 +3,69 @@
 {% block title %}Livres{% endblock %}
 
 {% block body %}
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;600&display=swap');
-
-    .books {
-        --ink: #14213d;
-        --paper: #f5f7fa;
-        --teal: #0f6e6e;
-        --teal-dark: #0a5252;
-        --mark: #ffd166;
-        font-family: 'Manrope', system-ui, sans-serif;
-    }
-
-    /* En-tête */
-    .books-head {
-        background-color: var(--ink);
-        background-image:
-            linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-        background-size: 28px 28px;
-        color: #fff;
-        border-radius: 1rem;
-        padding: 2rem 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 1rem;
-        flex-wrap: wrap;
-        margin-bottom: 1.5rem;
-    }
-    .books-head h1 {
-        font-family: 'Bricolage Grotesque', sans-serif;
-        font-weight: 700;
-        font-size: clamp(1.6rem, 3vw, 2.2rem);
-        margin: 0;
-    }
-    .books-head h1 mark {
-        background: var(--mark);
-        color: var(--ink);
-        padding: 0 .3em;
-        border-radius: .2em;
-    }
-    .books-head .count { color: rgba(255,255,255,.75); margin: .4rem 0 0; }
-
-    .books .btn-new {
-        background: var(--mark);
-        color: var(--ink);
-        font-weight: 700;
-        border: 0;
-        border-radius: .6rem;
-        padding: .65rem 1.1rem;
-    }
-    .books .btn-new:hover { background: #ffc233; color: var(--ink); }
-
-    /* Grille */
-    .books-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 1.25rem;
-    }
-    .book {
-        background: #fff;
-        border: 1.5px solid #e1e6ee;
-        border-radius: 1rem;
-        padding: 1.25rem;
-        display: flex;
-        flex-direction: column;
-        transition: transform .15s, box-shadow .15s, border-color .15s;
-    }
-    .book:hover {
-        transform: translateY(-3px);
-        border-color: var(--teal);
-        box-shadow: 0 14px 30px -18px rgba(20, 33, 61, .45);
-    }
-    .book-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
-    .book-title {
-        font-family: 'Bricolage Grotesque', sans-serif;
-        font-size: 1.15rem;
-        line-height: 1.25;
-        color: var(--ink);
-        margin: 0;
-    }
-    .book-id { color: #8a94a6; font-size: .8rem; font-weight: 600; white-space: nowrap; }
-    .book-isbn { color: #5b6577; font-size: .82rem; margin: .35rem 0 1rem; font-variant-numeric: tabular-nums; }
-
-    .book-meta {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: .6rem 1rem;
-        margin: 0 0 1.1rem;
-        padding: .9rem 0;
-        border-top: 1px dashed #d5dbe5;
-        border-bottom: 1px dashed #d5dbe5;
-    }
-    .book-meta dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: #8a94a6; font-weight: 600; }
-    .book-meta dd { margin: 0; color: var(--ink); font-weight: 600; font-size: .95rem; }
-
-    .book-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
-    .book-price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--teal); }
-    .book-actions { display: flex; gap: .4rem; }
-    .books .btn-voir {
-        background: var(--teal); color: #fff; border: 0; border-radius: .5rem; font-weight: 600; font-size: .85rem;
-    }
-    .books .btn-voir:hover { background: var(--teal-dark); color: #fff; }
-    .books .btn-edit {
-        background: #fff; color: var(--ink); border: 1.5px solid #d5dbe5; border-radius: .5rem; font-weight: 600; font-size: .85rem;
-    }
-    .books .btn-edit:hover { border-color: var(--ink); background: #fff; color: var(--ink); }
-
-    .stock { display: inline-block; font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 99px; }
-    .stock-ok { background: #d9f2ee; color: #0a5252; }
-    .stock-out { background: #fde3df; color: #a3281c; }
-
-    .books-empty {
-        text-align: center; padding: 3rem 1rem; color: #5b6577;
-        background: var(--paper); border: 2px dashed #d5dbe5; border-radius: 1rem;
-    }
-    .books-empty i { font-size: 2rem; color: #8a94a6; }
-</style>
+<header class="page-head">
+    <div>
+        <span class="eyebrow">Catalogue</span>
+        <h1><span class="icon-tile"><i class="bi bi-journal-bookmark"></i></span> Les livres</h1>
+        <p class="sub">{{ livres|length }} {{ livres|length > 1 ? 'titres' : 'titre' }} au catalogue</p>
+    </div>
+    {% if is_granted('ROLE_AGENT') %}
+        <div class="page-actions">
+            <a href="{{ path('app_livre_new') }}" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Nouveau livre
+            </a>
+        </div>
+    {% endif %}
+</header>
 
 <div class="books">
-    <form method="get" action="{{ path('app_livre_index') }}" class="card card-body shadow-sm mb-4">
-        <div class="row g-2 align-items-end">
-            <div class="col-md-3">
-                <label for="filtre-titre" class="form-label">Titre ou ISBN</label>
-                <input type="search" id="filtre-titre" name="titre" value="{{ filtres.titre }}" class="form-control" placeholder="Rechercher…">
-            </div>
-            <div class="col-md-2">
-                <label for="filtre-categorie" class="form-label">Catégorie</label>
-                <select id="filtre-categorie" name="categorie" class="form-select">
-                    <option value="">Toutes</option>
-                    {% for categorie in categories %}
-                        <option value="{{ categorie.id }}" {{ filtres.categorie == categorie.id ? 'selected' }}>{{ categorie.designation }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-md-2">
-                <label for="filtre-auteur" class="form-label">Auteur</label>
-                <select id="filtre-auteur" name="auteur" class="form-select">
-                    <option value="">Tous</option>
-                    {% for auteur in auteurs %}
-                        <option value="{{ auteur.id }}" {{ filtres.auteur == auteur.id ? 'selected' }}>{{ auteur.prenom }} {{ auteur.nom }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-md-2">
-                <label for="filtre-editeur" class="form-label">Éditeur</label>
-                <select id="filtre-editeur" name="editeur" class="form-select">
-                    <option value="">Tous</option>
-                    {% for editeur in editeurs %}
-                        <option value="{{ editeur.id }}" {{ filtres.editeur == editeur.id ? 'selected' }}>{{ editeur.nom }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-md-2 d-grid">
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-search"></i> Rechercher
-                </button>
-            </div>
-            <div class="col-md-1 d-grid">
-                <a href="{{ path('app_livre_index') }}" class="btn btn-outline-secondary" title="Réinitialiser">
-                    <i class="bi bi-arrow-counterclockwise"></i>
-                </a>
+    <form method="get" action="{{ path('app_livre_index') }}" class="surface mb-4">
+        <div class="surface-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label for="filtre-titre" class="form-label">Titre ou ISBN</label>
+                    <input type="search" id="filtre-titre" name="titre" value="{{ filtres.titre }}" class="form-control" placeholder="Rechercher…">
+                </div>
+                <div class="col-md-2">
+                    <label for="filtre-categorie" class="form-label">Catégorie</label>
+                    <select id="filtre-categorie" name="categorie" class="form-select">
+                        <option value="">Toutes</option>
+                        {% for categorie in categories %}
+                            <option value="{{ categorie.id }}" {{ filtres.categorie == categorie.id ? 'selected' }}>{{ categorie.designation }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="filtre-auteur" class="form-label">Auteur</label>
+                    <select id="filtre-auteur" name="auteur" class="form-select">
+                        <option value="">Tous</option>
+                        {% for auteur in auteurs %}
+                            <option value="{{ auteur.id }}" {{ filtres.auteur == auteur.id ? 'selected' }}>{{ auteur.prenom }} {{ auteur.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="filtre-editeur" class="form-label">Éditeur</label>
+                    <select id="filtre-editeur" name="editeur" class="form-select">
+                        <option value="">Tous</option>
+                        {% for editeur in editeurs %}
+                            <option value="{{ editeur.id }}" {{ filtres.editeur == editeur.id ? 'selected' }}>{{ editeur.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i> Rechercher
+                    </button>
+                </div>
+                <div class="col-md-1 d-grid">
+                    <a href="{{ path('app_livre_index') }}" class="btn btn-outline-secondary" title="Réinitialiser">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </form>
-
-    <header class="books-head">
-        <div>
-            <h1>Les <mark>livres</mark></h1>
-            <p class="count">{{ livres|length }} {{ livres|length > 1 ? 'titres' : 'titre' }} au catalogue</p>
-        </div>
-        {% if is_granted('ROLE_AGENT') %}
-            <a href="{{ path('app_livre_new') }}" class="btn btn-new">
-                <i class="bi bi-plus-lg"></i> Nouveau livre
-            </a>
-        {% endif %}
-    </header>
 
     {% if livres is empty %}
         <div class="books-empty">

@@ -1,0 +1,125 @@
+/* Pages d'authentification : connexion et inscription */
+.auth-layout {
+    max-width: 960px;
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: #fff;
+}
+
+.auth-aside {
+    background-color: var(--ink);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #fff;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 480px;
+}
+
+.auth-aside h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+}
+
+.auth-aside h2 mark {
+    background: var(--mark);
+    color: var(--ink);
+    padding: 0 .3em;
+    border-radius: .2em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.auth-aside p {
+    color: rgba(255, 255, 255, .75);
+    margin: 0;
+    max-width: 32ch;
+}
+
+.auth-main {
+    padding: 3rem 2.5rem;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-main h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.75rem;
+    color: var(--ink);
+    margin: 0 0 .25rem;
+}
+
+.auth-sub {
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+}
+
+.auth-layout .alert-danger {
+    border-radius: .6rem;
+    border: 0;
+    border-left: 4px solid var(--danger);
+    font-size: .92rem;
+}
+
+.auth-switch {
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+.auth-switch a {
+    color: var(--teal);
+    font-weight: 600;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.pw-wrap {
+    position: relative;
+}
+
+.pw-toggle {
+    position: absolute;
+    right: .5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    color: var(--muted);
+    padding: .4rem;
+}
+
+.pw-toggle:hover {
+    color: var(--teal);
+}
+
+@media (max-width: 768px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .auth-aside {
+        min-height: 0;
+        padding: 2rem 1.5rem;
+    }
+
+    .auth-main {
+        padding: 2rem 1.5rem;
+    }
+}

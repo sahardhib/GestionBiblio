@@ -31,6 +31,7 @@ security:
     access_control:
         - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/register$, roles: PUBLIC_ACCESS }
+        - { path: ^/emprunt/[0-9]+/pdf$, roles: ROLE_USER }
         - { path: ^/(auteur|editeur|categorie), roles: ROLE_AGENT }
         - { path: ^/(emprunt|utilisateur), roles: ROLE_AGENT }
         - { path: ^/reservation, roles: ROLE_USER }
